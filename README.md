@@ -6,6 +6,13 @@ Este projeto é um **bot experimental** projetado para organizar e centralizar o
 
 Em grupos de tecnologia e estudo, é comum que novos membros façam perguntas repetidas: *"Quais são os links? Onde está o material?"*. O Sandeco WhatsApp Bot soluciona isso engolindo o histórico do grupo, guardando os links de forma estruturada, e respondendo de modo inteligente e automático às dúvidas dos membros.
 
+## Recap (março/2026)
+
+O repositório tem um único commit, de 22/03/2026, com a primeira versão do bot: sessão do WhatsApp pelo
+whatsapp-web.js, comandos em `src/commands/`, base de links e conhecimento em `data/data.json`, importação do
+histórico exportado do grupo (`.zip`, `.txt`, `.docx`) e respostas por IA (Groq, Hugging Face, OpenRouter ou Ollama
+local). **Estado:** experimental e parado, sem commits desde 22/03/2026. Histórico em [CHANGELOG.md](CHANGELOG.md).
+
 ---
 
 ## 🛠️ Tecnologias Utilizadas
@@ -15,7 +22,7 @@ O projeto utiliza um stack moderno focado em automação no WhatsApp e integraç
 - **Node.js**: O núcleo da nossa aplicação, permitindo execução rápida e manipulação de arquivos.
 - **whatsapp-web.js (WWebJS)**: Biblioteca robusta para orquestrar a sessão do WhatsApp como um cliente web real (sem precisar de APIs oficiais custosas).
 - **Integração com LLMs (Inteligência Artificial)**:
-  - Suporte à **Groq API** e **Hugging Face** para processamento ultrarrápido de inferências.
+  - Suporte à **Groq API** e **Hugging Face** para processamento ultrarrápido de inferências, além de **OpenRouter** e **Ollama** local (o padrão quando `AI_PROVIDER` não é definido).
   - LLMs como o LLaMA 3 cuidam do processamento da linguagem natural e dão "carisma" às respostas do bot.
 - **Clean Architecture & Command Pattern**: Estrutura de rotas organizada no diretório `src/commands` para escalar o bot facilmente.
 - **Adm-Zip / Mammoth**: Bibliotecas auxiliares para ler dados brutos de arquivos anexos como `.zip`, `.docx` e `.txt`.
@@ -84,3 +91,12 @@ Aqui estão todos os comandos que você, os membros do grupo e os administradore
    ```
 5. Leia o QR Code que surgirá no terminal escaneando a seção "Aparelhos Conectados" do WhatsApp no seu telefone de bot.
 6. Comece a curtir! O seu grupo já está monitorado pelo `!help` com toda a cartilha.
+
+### Importar o histórico pela linha de comando
+
+Além do fluxo com o agente de IA, o projeto traz dois importadores que gravam links e contexto no `data/data.json`:
+
+```bash
+npm run import-history -- <arquivo.zip ou .txt>   # um arquivo exportado do WhatsApp
+node src/massImport.js [pasta]                    # todos os arquivos de uma pasta (padrão: hist/)
+```
